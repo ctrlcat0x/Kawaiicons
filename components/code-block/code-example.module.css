@@ -1,0 +1,36 @@
+.content pre {
+  width: max-content;
+  min-width: 100%;
+  padding: 0.75rem 1rem;
+  font:
+    0.75rem / 1.65 ui-monospace,
+    "Cascadia Mono",
+    Consolas,
+    monospace;
+}
+
+.content code {
+  font: inherit;
+}
+
+.content :global(.shiki span) {
+  color: var(--shiki-light);
+}
+
+:global(.dark) .content :global(.shiki span) {
+  color: var(--shiki-dark);
+}
+
+.content[data-line-numbers] :global(.shiki code) {
+  counter-reset: code-line;
+}
+
+.content[data-line-numbers] :global(.shiki .line)::before {
+  display: inline-block;
+  width: 2.25rem;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+  counter-increment: code-line;
+  content: counter(code-line);
+  user-select: none;
+}
